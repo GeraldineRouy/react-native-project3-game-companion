@@ -32,6 +32,13 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "L'application utilise l'appareil photo pour photographier l'écran de votre jeu.",
+          "photosPermission": "L'application accède à vos photos pour importer une capture d'écran de jeu."
+        }
       ]
     ],
     "experiments": {

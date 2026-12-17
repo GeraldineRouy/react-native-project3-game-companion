@@ -1,4 +1,4 @@
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { Alert, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useHistory } from "@/context/HistoryContext";
@@ -9,6 +9,7 @@ import LinksCard from "@/components/LinksCard";
 import InfoRow from "@/components/InfoRow";
 import PrimaryButton from "@/components/PrimaryButton";
 import { buildHelpLinks } from "@/utils/buildHelpLinks";
+import { canShareImage, shareImage, shareSummary } from "@/services/share";
 import { formatDate } from "@/utils/formatDate";
 import { confirm } from "@/utils/confirm";
 import { colors } from "@/constants/colors";
@@ -28,6 +29,17 @@ export default function AnalysisScreen() {
   }
 
   const { result } = analysis;
+
+  // Both open the phone's share menu (email, Discord, messages…).
+  const handleShareSummary = () => {
+    shareSummary(analysis).catch(console.error);
+  };
+
+  const handleShareImage = () => {
+    shareImage(analysis).catch((error) => {
+      Alert.alert("Partage impossible", error instanceof Error ? error.message : "Le partage de l'image a échoué.");
+    });
+  };
 
   const handleDelete = () => {
     confirm("Supprimer l'analyse", "Supprimer cette analyse et son image ?", "Supprimer", () => {
@@ -72,7 +84,9 @@ export default function AnalysisScreen() {
           Informations générées par une IA : elles peuvent être fausses. Vérifiez-les sur les wikis.
         </Text>
 
-        <View style={styles.delete}>
+        <View style={styles.actions}>
+          <PrimaryButton title="📤 Partager le résumé" onPress={handleShareSummary} />
+          {canShareImage(analysis) && <PrimaryButton title="🖼️ Partager l'image" onPress={handleShareImage} />}
           <PrimaryButton title="Supprimer l'analyse" variant="danger" onPress={handleDelete} />
         </View>
       </ScrollView>
@@ -125,8 +139,9 @@ const styles = StyleSheet.create({
     color: colors.mutedText,
     textAlign: "center",
   },
-  delete: {
+  actions: {
     marginTop: 16,
+    gap: 12,
   },
   notFound: {
     textAlign: "center",

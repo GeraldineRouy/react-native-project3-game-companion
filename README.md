@@ -57,7 +57,8 @@ Ensuite, scanner le QR code affiché dans le terminal avec Expo Go.
    - 📖 **le lore** : le contexte de l'histoire et les personnages visibles ;
    - 🎵 **les infos du jeu** : studio, année de sortie, compositeur de la bande originale ;
    - 🔗 **des liens** : vidéos de solution, wiki du jeu, Wikipédia, bande originale.
-4. **📚 Historique** : toutes les analyses (image + résultat) restent sur le téléphone. Chacune peut être supprimée, ou tout effacer d'un coup.
+4. **📤 Partager le résumé** (jeu, objectif, petit indice, lien vers les vidéos) et **🖼️ Partager l'image** (la capture compressée), par e-mail, sur Discord, par message…
+5. **📚 Historique** : toutes les analyses (image + résultat) restent sur le téléphone. Chacune peut être supprimée, ou tout effacer d'un coup.
 
 ## Mode mock
 
@@ -129,7 +130,7 @@ L'historique est partagé par **3 écrans** : l'accueil (qui ajoute une analyse 
 ### Bonus
 
 - [x] Suppression d'une analyse, ou de tout l'historique, **images comprises** (vie privée)
-- [ ] Partage du résultat (`expo-sharing`)
+- [x] Partage du résultat (e-mail, Discord, messages…) : le résumé avec l'API `Share` de React Native (seul le petit indice est partagé, pour ne pas gâcher le jeu), et l'image avec `expo-sharing`. Sur Android, un fichier ne peut pas être partagé avec un texte : il y a donc deux boutons. L'image de démo, intégrée à l'application, ne peut pas être partagée.
 - [x] Consultation de l'historique hors ligne (les analyses et les images sont stockées sur le téléphone)
 
 ## Organisation du code
